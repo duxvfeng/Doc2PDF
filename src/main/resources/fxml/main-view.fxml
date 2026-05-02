@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.ProgressBar?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<VBox fx:id="rootVBox" spacing="10" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.doc2pdf.MainController">
+    <padding>
+        <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
+    </padding>
+    
+    <VBox spacing="5">
+        <Label text="Doc2PDF - Word转PDF工具">
+            <font>
+                <Font size="20.0" />
+            </font>
+        </Label>
+        <Label text="支持 .doc 和 .docx 格式转换为 PDF" style="-fx-text-fill: #666666;">
+            <font>
+                <Font size="12.0" />
+            </font>
+        </Label>
+    </VBox>
+    
+    <Separator />
+    
+    <VBox spacing="5" VBox.vgrow="ALWAYS">
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <Label text="待转换文件列表:" />
+            <Button onAction="#handleAddFiles" text="添加文件" style="-fx-background-color: #4CAF50; -fx-text-fill: white;" />
+            <Button onAction="#handleRemoveSelected" text="移除选中" />
+        </HBox>
+        <ListView fx:id="fileListView" prefHeight="200.0" VBox.vgrow="ALWAYS">
+            <VBox.margin>
+                <Insets top="5.0" />
+            </VBox.margin>
+        </ListView>
+    </VBox>
+    
+    <Separator />
+    
+    <VBox spacing="5">
+        <Label text="输出目录:" />
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <TextField fx:id="outputDirTextField" prefWidth="500.0" promptText="默认为源文件所在目录">
+                <HBox.hgrow>
+                    <javafx.scene.layout.Priority>ALWAYS</javafx.scene.layout.Priority>
+                </HBox.hgrow>
+            </TextField>
+            <Button onAction="#handleSelectOutputDir" text="浏览..." />
+        </HBox>
+    </VBox>
+    
+    <Separator />
+    
+    <HBox spacing="10" alignment="CENTER_RIGHT">
+        <Button fx:id="clearButton" onAction="#handleClearAll" text="清空列表" style="-fx-background-color: #f44336; -fx-text-fill: white;" />
+        <Button fx:id="convertButton" onAction="#handleConvert" prefWidth="120.0" style="-fx-background-color: #2196F3; -fx-text-fill: white;" text="开始转换">
+            <font>
+                <Font size="14.0" />
+            </font>
+        </Button>
+    </HBox>
+    
+    <VBox spacing="5">
+        <ProgressBar fx:id="progressBar" prefWidth="Infinity" />
+        <Label fx:id="statusLabel" text="就绪" style="-fx-text-fill: #666666;" />
+    </VBox>
+</VBox>

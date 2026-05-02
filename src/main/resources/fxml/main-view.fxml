@@ -7,7 +7,6 @@
 <?import javafx.scene.control.ProgressBar?>
 <?import javafx.scene.control.Separator?>
 <?import javafx.scene.control.TextField?>
-<?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
@@ -50,11 +49,7 @@
     <VBox spacing="5">
         <Label text="输出目录:" />
         <HBox spacing="10" alignment="CENTER_LEFT">
-            <TextField fx:id="outputDirTextField" prefWidth="500.0" promptText="默认为源文件所在目录">
-                <HBox.hgrow>
-                    <javafx.scene.layout.Priority>ALWAYS</javafx.scene.layout.Priority>
-                </HBox.hgrow>
-            </TextField>
+            <TextField fx:id="outputDirTextField" HBox.hgrow="ALWAYS" prefWidth="500.0" promptText="默认为源文件所在目录" />
             <Button onAction="#handleSelectOutputDir" text="浏览..." />
         </HBox>
     </VBox>

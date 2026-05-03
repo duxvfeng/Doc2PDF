@@ -10,7 +10,7 @@
     <packaging>jar</packaging>
 
     <name>Doc2PDF - Word to PDF Converter</name>
-    <description>A JavaFX application to convert Word documents (doc, docx) to PDF</description>
+    <description>A JavaFX application to convert Word documents (doc, docx) to PDF tool</description>
 
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
@@ -94,7 +94,7 @@
                 <artifactId>exec-maven-plugin</artifactId>
                 <version>3.1.0</version>
                 <configuration>
-                    <mainClass>com.example.doc2pdf.Doc2PdfApplication</mainClass>
+                    <mainClass>com.example.doc2pdf.Launcher</mainClass>
                 </configuration>
             </plugin>
         </plugins>
